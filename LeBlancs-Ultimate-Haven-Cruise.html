@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The LeBlanc's Ultimate Haven Cruise Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            padding: 50px 30px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 5px solid white;
+        }
+        
+        .header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .header p {
+            font-size: 1.4em;
+            color: #fff;
+            font-weight: 300;
+        }
+        
+        .countdown {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .countdown h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .countdown-number {
+            font-size: 4em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transform: scale(1.1);
+        }
+        
+        .day-page {
+            display: none;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .day-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .day-header h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .day-header .subtitle {
+            font-size: 1.3em;
+            font-style: italic;
+        }
+        
+        .callout {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left: 5px solid #ff6b9d;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .callout.haven {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-left: 5px solid #4facfe;
+        }
+        
+        .callout.butler {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            border-left: 5px solid #c06c84;
+        }
+        
+        .callout.prayer {
+            background: linear-gradient(135deg, #ffecd2 0%, #d4fc79 100%);
+            border-left: 5px solid #f093fb;
+        }
+        
+        .callout.whoopsie {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-left: 5px solid #ff6b9d;
+        }
+        
+        .callout.coby-memo {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border-left: 5px solid #667eea;
+        }
+        
+        .callout h3 {
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .schedule-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ff6b9d;
+            transition: all 0.3s ease;
+        }
+        
+        .schedule-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .time {
+            font-weight: 700;
+            color: #c06c84;
+            font-size: 1.3em;
+            display: inline-block;
+            min-width: 120px;
+        }
+        
+        .activity {
+            font-weight: 600;
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .description {
+            color: #666;
+            margin-left: 120px;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        
+        .tips-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+        }
+        
+        .tips-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .tips-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .tips-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .packing-list {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .packing-list h3 {
+            color: #c06c84;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .packing-category {
+            margin-bottom: 20px;
+        }
+        
+        .packing-category h4 {
+            color: #4facfe;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-item {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checkbox-item:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+            color: #f093fb;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .description {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .time {
+                display: block;
+                margin-bottom: 5px;
+            }
+            .countdown-number {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>The LeBlanc's Ultimate Haven Cruise</h1>
+            <p>Madeline & Coby's Once-in-a-Lifetime Caribbean Adventure</p>
+            <p>Norwegian Escape | February 15-22, 2026</p>
+            <p style="font-size: 1em; margin-top: 15px; font-style: italic;">This is just one version of the dream...</p>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown">
+            <h2>Countdown to Paradise!</h2>
+            <div class="countdown-number" id="countdown">47</div>
+            <p style="font-size: 1.2em; margin-top: 10px;">DAYS TO GO!</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showDay('overview')">Overview</button>
+            <button class="nav-btn" onclick="showDay('packing')">Packing List</button>
+            <button class="nav-btn" onclick="showDay('todo')">To-Do List</button>
+            <button class="nav-btn" onclick="showDay('day1')">Day 1</button>
+            <button class="nav-btn" onclick="showDay('day2')">Day 2</button>
+            <button class="nav-btn" onclick="showDay('day3')">Day 3</button>
+            <button class="nav-btn" onclick="showDay('day4')">Day 4</button>
+            <button class="nav-btn" onclick="showDay('day5')">Day 5</button>
+            <button class="nav-btn" onclick="showDay('day6')">Day 6</button>
+            <button class="nav-btn" onclick="showDay('day7')">Day 7</button>
+            <button class="nav-btn" onclick="showDay('day8')">Day 8</button>
+        </div>
+
+        <!-- OVERVIEW PAGE -->
+        <div id="overview" class="day-page active">
+            <div class="day-header">
+                <h2>Welcome to Your Haven Experience!</h2>
+                <p class="subtitle">Madeline & Coby - You deserve every second of this luxury!</p>
+            </div>
+
+            <div class="callout haven">
+                <h3>Your Haven Includes:</h3>
+                <p><strong>24/7 Personal Butler Service</strong> - unlimited requests!</p>
+                <p><strong>Haven Restaurant</strong> - FREE gourmet meals 3x/day</p>
+                <p><strong>Haven Lounge</strong> - FREE unlimited premium cocktails ALL DAY!</p>
+                <p><strong>Haven Sundeck</strong> - private pool, hot tubs, no crowds</p>
+                <p><strong>Priority Everything</strong> - first on/off ship, best seats</p>
+                <p><strong>Premium Room Service</strong> - 24/7, NO delivery charge!</p>
+                <p><strong>Luxury amenities</strong> - bubble bath supplies, pillow menu, fresh flowers daily</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>Our Daily Prayer Rhythm</h3>
+                <p><strong>MORNING PRAYER (Every Day):</strong> Start each day together in prayer on your private balcony as the sun rises. Thank God for this time together, pray for the day ahead, and commit your marriage to Him.</p>
+                <p><br><strong>EVENING PRAYER (Every Night):</strong> End each day in prayer before bed. Reflect on the day's blessings, pray for each other, and thank God for this incredible gift of time together.</p>
+                <p><br><strong>Special Moments:</strong> Pray together before meals at Haven Restaurant, before excursions, and anytime you feel led. This is a spiritual retreat as much as a physical one!</p>
+            </div>
+
+            <div class="callout whoopsie">
+                <h3>Whoopsie Doodling Time!</h3>
+                <p>Your favorite game is scheduled throughout each day! Look for "Whoopsie Doodling" times in the schedule - these are YOUR special moments together. Whether it's on the balcony, in Haven Lounge, or in your suite, make time to play and laugh together!</p>
+            </div>
+
+            <div class="callout coby-memo">
+                <h3>Coby's Butler Memo Notes</h3>
+                <p>Throughout this itinerary, you'll see <strong>"COBY'S MEMO:"</strong> notes. These are reminders for Coby to communicate special requests to the butler for surprising Madeline or making moments extra special for your delayed honeymoon celebration!</p>
+                <p><br>Examples: Champagne setup, flower arrangements, romantic dinners, special desserts, bubble bath preparation, anniversary surprises, etc.</p>
+            </div>
+
+            <div class="callout">
+                <h3>What's Included vs. Extra Costs</h3>
+                <p><strong>INCLUDED (Already Paid!):</strong></p>
+                <p>→ Haven Restaurant unlimited gourmet meals<br>
+                → Haven Lounge unlimited premium drinks<br>
+                → Haven Sundeck access<br>
+                → 24/7 Butler service<br>
+                → Priority boarding/disembarkation<br>
+                → Specialty dining credits (3-4 meals)<br>
+                → Premium room service (no $9.95 charge!)<br>
+                → All ship entertainment & activities<br>
+                → Casino access (gambling costs extra)</p>
+                <p><br><strong>COSTS EXTRA:</strong></p>
+                <p>→ Shore excursions (~$600-900 total)<br>
+                → Spa treatments (~$800-1,200)<br>
+                → Casino gambling (budget TBD)<br>
+                → Drinks outside Haven Lounge (~$100-200)<br>
+                → Gratuities (~$380-440 mandatory)</p>
+            </div>
+
+            <div class="tips-box">
+                <h3>Your Cruise at a Glance</h3>
+                <ul>
+                    <li><strong>Day 1 (Sat 2/15):</strong> Embarkation - Prayer & Celebration!</li>
+                    <li><strong>Day 2 (Sun 2/16):</strong> Sea Day - Haven Retreat & Spa</li>
+                    <li><strong>Day 3 (Mon 2/17):</strong> Cozumel - Sea Lions & Beach</li>
+                    <li><strong>Day 4 (Tue 2/18):</strong> Roatan - Snorkeling Paradise</li>
+                    <li><strong>Day 5 (Wed 2/19):</strong> Harvest Caye - Private Island</li>
+                    <li><strong>Day 6 (Thu 2/20):</strong> Costa Maya - Mayan Ruins</li>
+                    <li><strong>Day 7 (Fri 2/21):</strong> Sea Day - Suite Sanctuary & Final Luxury</li>
+                    <li><strong>Day 8 (Sat 2/22):</strong> Disembark New Orleans</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PACKING LIST PAGE -->
+        <div id="packing" class="day-page">
+            <div class="day-header">
+                <h2>Ultimate Packing List</h2>
+                <p class="subtitle">Everything you need for your Haven cruise!</p>
+            </div>
+
+            <div class="packing-list">
+                <div class="packing-category">
+                    <h4>DOCUMENTS & ESSENTIALS</h4>
+                    <div class="checkbox-item">Passports (check expiration dates!)</div>
+                    <div class="checkbox-item">Cruise confirmation (reservation #63505668)</div>
+                    <div class="checkbox-item">Photo IDs / Driver's licenses</div>
+                    <div class="checkbox-item">Credit cards & some cash</div>
+                    <div class="checkbox-item">Travel insurance documents (if purchased)</div>
+                    <div class="checkbox-item">Prescription medications in ORIGINAL bottles (Xanax, etc.)</div>
+                    <div class="checkbox-item">Copy of prescriptions or doctor's letter</div>
+                    <div class="checkbox-item">Phone chargers</div>
+                    <div class="checkbox-item">Power strip (limited outlets in cabin)</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>CLOTHING - MADELINE</h4>
+                    <div class="checkbox-item">4-5 Swimsuits (they take forever to dry!)</div>
+                    <div class="checkbox-item">Cover-ups for pools/beach</div>
+                    <div class="checkbox-item">3-4 Elegant dinner outfits for Haven Restaurant</div>
+                    <div class="checkbox-item">2-3 Specialty restaurant outfits (dressy but comfortable)</div>
+                    <div class="checkbox-item">Casual daywear (shorts, sundresses, tanks)</div>
+                    <div class="checkbox-item">Light cardigan/jacket (AC can be cold!)</div>
+                    <div class="checkbox-item">Comfortable walking shoes for excursions</div>
+                    <div class="checkbox-item">Sandals/flip flops</div>
+                    <div class="checkbox-item">Dressy heels or wedges</div>
+                    <div class="checkbox-item">Workout clothes (for gym if desired)</div>
+                    <div class="checkbox-item">Pajamas/sleepwear</div>
+                    <div class="checkbox-item">Undergarments (bring extras!)</div>
+                    <div class="checkbox-item">Sunglasses & hat</div>
+                    <div class="checkbox-item">Light scarf (for air conditioning)</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>CLOTHING - COBY</h4>
+                    <div class="checkbox-item">2-3 Swim trunks</div>
+                    <div class="checkbox-item">3-4 Collared shirts for dinner</div>
+                    <div class="checkbox-item">Dress pants (2-3 pairs)</div>
+                    <div class="checkbox-item">Casual shorts & t-shirts</div>
+                    <div class="checkbox-item">Light jacket or blazer</div>
+                    <div class="checkbox-item">Comfortable walking shoes</div>
+                    <div class="checkbox-item">Sandals/flip flops</div>
+                    <div class="checkbox-item">Dress shoes</div>
+                    <div class="checkbox-item">Workout clothes (optional)</div>
+                    <div class="checkbox-item">Pajamas</div>
+                    <div class="checkbox-item">Undergarments & socks</div>
+                    <div class="checkbox-item">Sunglasses & hat</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>TOILETRIES & PERSONAL CARE</h4>
+                    <div class="checkbox-item">SUNSCREEN (expensive on ship - bring lots!)</div>
+                    <div class="checkbox-item">After-sun lotion/aloe</div>
+                    <div class="checkbox-item">Shampoo & conditioner (ship provides but bring your faves)</div>
+                    <div class="checkbox-item">Body wash/soap</div>
+                    <div class="checkbox-item">Face wash & skincare routine</div>
+                    <div class="checkbox-item">Makeup & makeup remover</div>
+                    <div class="checkbox-item">Hair styling products & tools</div>
+                    <div class="checkbox-item">Deodorant</div>
+                    <div class="checkbox-item">Toothbrush & toothpaste</div>
+                    <div class="checkbox-item">Floss & mouthwash</div>
+                    <div class="checkbox-item">Razors & shaving cream</div>
+                    <div class="checkbox-item">Feminine hygiene products</div>
+                    <div class="checkbox-item">Contact lenses & solution (if applicable)</div>
+                    <div class="checkbox-item">Glasses/sunglasses cases</div>
+                    <div class="checkbox-item">Nail clippers/file</div>
+                    <div class="checkbox-item">Tweezers</div>
+                    <div class="checkbox-item">Cotton swabs</div>
+                    <div class="checkbox-item">Small first aid kit (bandaids, pain reliever, etc.)</div>
+                    <div class="checkbox-item">Seasickness medication (Dramamine or ginger)</div>
+                    <div class="checkbox-item">Any other personal medications</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>BEACH & WATER ACTIVITIES</h4>
+                    <div class="checkbox-item">Reusable water bottles (refill FREE on ship!)</div>
+                    <div class="checkbox-item">Snorkel gear (if you own it - saves rental fees)</div>
+                    <div class="checkbox-item">Waterproof phone case</div>
+                    <div class="checkbox-item">Underwater camera or GoPro</div>
+                    <div class="checkbox-item">Beach bag/tote</div>
+                    <div class="checkbox-item">Dry bag for electronics</div>
+                    <div class="checkbox-item">Beach towels (ship provides but you can bring your own)</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>ENTERTAINMENT & COMFORT</h4>
+                    <div class="checkbox-item">Books or e-reader</div>
+                    <div class="checkbox-item">Journal for memories</div>
+                    <div class="checkbox-item">Bible or devotional</div>
+                    <div class="checkbox-item">Playing cards</div>
+                    <div class="checkbox-item">Small backpack for shore excursions</div>
+                    <div class="checkbox-item">Camera & extra memory cards</div>
+                    <div class="checkbox-item">Headphones</div>
+                    <div class="checkbox-item">Tablet or laptop (optional)</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>HAVEN SUITE LUXURY EXTRAS</h4>
+                    <div class="checkbox-item">Bubble bath products (ship provides some but bring your faves!)</div>
+                    <div class="checkbox-item">Bath bombs or salts</div>
+                    <div class="checkbox-item">Scented candles (battery-operated - real flames not allowed)</div>
+                    <div class="checkbox-item">Romantic playlist downloaded to phone</div>
+                    <div class="checkbox-item">Special lingerie/sleepwear</div>
+                    <div class="checkbox-item">Massage oil (for in-suite couples massage)</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>DON'T FORGET!</h4>
+                    <div class="checkbox-item">Small bills for tips ($1, $5 for porters, excursion guides)</div>
+                    <div class="checkbox-item">Cash for butler tip at end ($105-140)</div>
+                    <div class="checkbox-item">Ziploc bags (for wet swimsuits, toiletries)</div>
+                    <div class="checkbox-item">Laundry detergent packets (if you want to hand wash)</div>
+                    <div class="checkbox-item">Stain remover pen</div>
+                    <div class="checkbox-item">Small sewing kit</div>
+                    <div class="checkbox-item">Luggage tags</div>
+                    <div class="checkbox-item">Extra tote bag for souvenirs</div>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h3>Packing Pro Tips</h3>
+                <ul>
+                    <li>Pack medications in carry-on in case checked luggage is delayed</li>
+                    <li>Bring 1-2 more swimsuits than you think you'll need</li>
+                    <li>Ship laundry is expensive - hand wash if needed or pack more clothes</li>
+                    <li>Don't overpack - you'll have butler service to help!</li>
+                    <li>Leave room in suitcase for souvenirs!</li>
+                    <li>Take photos of your luggage in case it gets lost</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TO-DO LIST PAGE -->
+        <div id="todo" class="day-page">
+            <div class="day-header">
+                <h2>Pre-Cruise To-Do List</h2>
+                <p class="subtitle">Get everything ready for your Haven adventure!</p>
+            </div>
+
+            <div class="packing-list">
+                <div class="packing-category">
+                    <h4>ASAP (Do Now!)</h4>
+                    <div class="checkbox-item">Complete online check-in at ncl.com (3-21 days before sailing)</div>
+                    <div class="checkbox-item">Upload passport photos to NCL account</div>
+                    <div class="checkbox-item">Book shore excursions (they sell out!)</div>
+                    <div class="checkbox-item">Make specialty dining reservations</div>
+                    <div class="checkbox-item">Book spa treatments (couples massages book fast!)</div>
+                    <div class="checkbox-item">Reserve show tickets if needed</div>
+                    <div class="checkbox-item">Call doctor to adjust Xanax prescription for travel</div>
+                    <div class="checkbox-item">Get prescriptions filled (bring extra days supply)</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>2-3 WEEKS BEFORE</h4>
+                    <div class="checkbox-item">Check passport expiration dates (must be valid 6 months after return)</div>
+                    <div class="checkbox-item">Notify bank/credit cards of travel dates</div>
+                    <div class="checkbox-item">Set up auto-pay for bills while away</div>
+                    <div class="checkbox-item">Arrange care for pets (if applicable)</div>
+                    <div class="checkbox-item">Arrange mail hold or pickup</div>
+                    <div class="checkbox-item">Download NCL app to phone</div>
+                    <div class="checkbox-item">Download offline maps for ports (Google Maps)</div>
+                    <div class="checkbox-item">Research port cities & excursion options</div>
+                    <div class="checkbox-item">Purchase travel insurance (if desired)</div>
+                    <div class="checkbox-item">Buy sunscreen & any needed toiletries</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>1 WEEK BEFORE</h4>
+                    <div class="checkbox-item">Print cruise documents & boarding passes</div>
+                    <div class="checkbox-item">Make copies of passports & credit cards (leave copy at home)</div>
+                    <div class="checkbox-item">Check weather forecast for ports</div>
+                    <div class="checkbox-item">Break in new shoes (if any)</div>
+                    <div class="checkbox-item">Test cameras & charge all electronics</div>
+                    <div class="checkbox-item">Get cash for tips ($200-300 in small bills)</div>
+                    <div class="checkbox-item">Fill any remaining prescriptions</div>
+                    <div class="checkbox-item">Get haircut/nails done (if desired)</div>
+                    <div class="checkbox-item">Buy any last-minute clothing needs</div>
+                    <div class="checkbox-item">Clean out purse/wallet - remove unnecessary cards</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>2-3 DAYS BEFORE</h4>
+                    <div class="checkbox-item">Start packing using checklist!</div>
+                    <div class="checkbox-item">Charge all electronics & pack chargers</div>
+                    <div class="checkbox-item">Put prescriptions in carry-on (in original bottles)</div>
+                    <div class="checkbox-item">Set out travel outfit</div>
+                    <div class="checkbox-item">Print luggage tags</div>
+                    <div class="checkbox-item">Confirm transportation to port</div>
+                    <div class="checkbox-item">Set house to vacation mode (lights, thermostat)</div>
+                    <div class="checkbox-item">Take out trash</div>
+                    <div class="checkbox-item">Empty fridge of perishables</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>DAY BEFORE</h4>
+                    <div class="checkbox-item">Finish packing & weigh luggage</div>
+                    <div class="checkbox-item">Charge phone, camera, all devices to 100%</div>
+                    <div class="checkbox-item">Put toiletries in 3-1-1 bags for carry-on</div>
+                    <div class="checkbox-item">Set multiple alarms for morning</div>
+                    <div class="checkbox-item">Prepare carry-on (documents, meds, valuables, change of clothes)</div>
+                    <div class="checkbox-item">Set out passports, IDs, cruise docs by door</div>
+                    <div class="checkbox-item">Check cruise line app for any last-minute updates</div>
+                    <div class="checkbox-item">Go to bed EARLY - big day tomorrow!</div>
+                </div>
+
+                <div class="packing-category">
+                    <h4>EMBARKATION DAY MORNING</h4>
+                    <div class="checkbox-item">Double-check you have passports & cruise documents!</div>
+                    <div class="checkbox-item">Double-check you have medications!</div>
+                    <div class="checkbox-item">Double-check you have phone & chargers!</div>
+                    <div class="checkbox-item">Lock all doors & windows</div>
+                    <div class="checkbox-item">Turn off water main (if comfortable)</div>
+                    <div class="checkbox-item">Adjust thermostat</div>
+                    <div class="checkbox-item">Load car</div>
+                    <div class="checkbox-item">Take deep breath - YOUR VACATION STARTS NOW!</div>
+                </div>
+            </div>
+
+            <div class="callout coby-memo">
+                <h3>COBY'S SPECIAL PRE-CRUISE MEMO:</h3>
+                <p>Before you sail, plan out your special butler requests and surprises for Madeline! Think about:</p>
+                <p>→ What champagne she loves<br>
+                → Favorite flowers<br>
+                → Special romantic gestures you want planned<br>
+                → Honeymoon celebration ideas<br>
+                → Anniversary surprises<br>
+                → Bubble bath setup preferences<br>
+                → Any special dietary needs to mention to butler</p>
+                <p><br>Write these down so you can communicate them to your butler on Day 1!</p>
+            </div>
+        </div>
+
+        <!-- DAY 1 PAGE -->
+        <div id="day1" class="day-page">
+            <div class="day-header">
+                <h2>Day 1: Embarkation & Prayer</h2>
+                <p class="subtitle">Saturday, February 15, 2026 | New Orleans</p>
+                <p class="subtitle">Theme: Our Journey Begins!</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER (Before Leaving for Port)</h3>
+                <p>Pray together at home before you leave. Thank God for this gift, pray for safe travels, commit your marriage and this trip to Him. Ask for His blessing on every moment.</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:00 AM</div>
+                <div class="activity">Arrive at Port & Priority Boarding!</div>
+                <div class="description">
+                    Haven guests board FIRST! Skip the lines!<br>
+                    <span class="highlight">BUTLER REQUEST #1:</span> "Please have champagne, chocolate-covered strawberries, and fresh flowers waiting in our suite"
+                </div>
+            </div>
+
+            <div class="callout coby-memo">
+                <h3>COBY'S MEMO TO BUTLER:</h3>
+                <p>"This is our delayed honeymoon. We'd like to make this week extra special. Here are our preferences: [fill in your specific requests - favorite champagne, flowers, dietary needs, special occasions, etc.]"</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:00 AM</div>
+                <div class="activity">Suite Arrival & Haven Orientation</div>
+                <div class="description">
+                    Butler gives tour of Haven amenities<br>
+                    <span class="highlight">BUTLER REQUEST #2:</span> "Please unpack our luggage"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:00 PM</div>
+                <div class="activity">Haven Lounge - Welcome Cocktails</div>
+                <div class="description">
+                    FREE premium champagne & appetizers! Make dining reservations through concierge.
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:30 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">
+                    First game session in Haven Lounge or on Sundeck!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">1:00 PM</div>
+                <div class="activity">Haven Restaurant Lunch</div>
+                <div class="description">
+                    Private, elegant, gourmet - no crowds!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">2:00 PM</div>
+                <div class="activity">Mandatory Muster Drill</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">2:30 PM</div>
+                <div class="activity">Haven Sundeck Relaxation</div>
+                <div class="description">
+                    Claim your favorite loungers! Private pool & hot tubs.<br>
+                    <span class="highlight">BUTLER REQUEST #3:</span> "Bring tropical cocktails at 2:45 PM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:30 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">
+                    Poolside game session!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">4:00 PM</div>
+                <div class="activity">SHIP DEPARTS NEW ORLEANS!</div>
+                <div class="description">
+                    Watch from Haven Sundeck - best view!<br>
+                    <span class="highlight">BUTLER REQUEST #4:</span> "Champagne for sailaway toast at 3:55 PM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">5:00 PM</div>
+                <div class="activity">Return to Suite</div>
+                <div class="description">
+                    Butler has done turn-down service!<br>
+                    <span class="highlight">BUTLER REQUEST #5:</span> "Press dinner attire, have suite ready by 6 PM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:00 PM</div>
+                <div class="activity">Haven Lounge Pre-Dinner</div>
+                <div class="description">
+                    FREE premium cocktails, live piano
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 PM</div>
+                <div class="activity">Haven Restaurant Dinner</div>
+                <div class="description">
+                    Multi-course gourmet meal with wine pairings (complimentary!)
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">
+                    Evening game session before the show!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 PM</div>
+                <div class="activity">Main Theater: "After Midnight"</div>
+                <div class="description">
+                    Tony Award-winning jazz show! Reserved Haven seating.
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:45 PM</div>
+                <div class="activity">Casino Time!</div>
+                <div class="description">
+                    Try your luck! Slots, blackjack, roulette - set a budget and have fun!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:30 PM</div>
+                <div class="activity">Suite Balcony</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #6:</span> "Champagne & chocolates at 11:30 PM"
+                </div>
+            </div>
+
+            <div class="callout prayer">
+                <h3>EVENING PRAYER (Before Bed)</h3>
+                <p>Pray together in your suite. Thank God for safe arrival, for this incredible blessing, for each other. Pray for the week ahead and commit each day to Him.</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:00 AM</div>
+                <div class="activity">Room Service Dessert</div>
+                <div class="description">
+                    Order late-night treats (FREE in Haven - no delivery charge!)
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 PAGE -->
+        <div id="day2" class="day-page">
+            <div class="day-header">
+                <h2>Day 2: Sea Day - Haven Retreat</h2>
+                <p class="subtitle">Sunday, February 16, 2026 | At Sea</p>
+                <p class="subtitle">Theme: Pampering & Relaxation!</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER ON BALCONY</h3>
+                <p>Start your day watching the sunrise over the ocean. Pray together, thank God for this time, commit the day to Him.</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:00 AM</div>
+                <div class="activity">Butler Wake-Up Call</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #7:</span> "Wake us at 8 AM with coffee & pastries on balcony"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 AM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">
+                    Morning game session with coffee on balcony!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 AM</div>
+                <div class="activity">Haven Restaurant Breakfast</div>
+                <div class="description">
+                    Gourmet made-to-order breakfast
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:00 AM</div>
+                <div class="activity">Haven Lounge Coffee & Planning</div>
+                <div class="description">
+                    Relax with FREE coffee & treats, plan your day<br>
+                    <span class="highlight">BUTLER REQUEST #8:</span> "Book couples massage 11 AM, make Le Bistro reservation 7 PM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:00 AM</div>
+                <div class="activity">Mandara Spa: Couples Massage (90 min)</div>
+                <div class="description">
+                    Hot stone or Swedish massage, side-by-side rooms (~$180-220 each)
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:45 PM</div>
+                <div class="activity">Thermal Suite Experience</div>
+                <div class="description">
+                    Saunas, steam rooms, vitality pool, heated loungers - HEAVEN!<br>
+                    Day pass ~$50-75 pp, spend 2 hours here
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:00 PM</div>
+                <div class="activity">Haven Sundeck Pool Time</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #9:</span> "Frozen cocktails at 3 PM"<br>
+                    Order lunch from deck menu (FREE!)
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">4:00 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">
+                    Poolside game session!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">5:00 PM</div>
+                <div class="activity">Ropes Course & Zipline Adventure!</div>
+                <div class="description">
+                    3-story ropes course, Sky Rails zipline over ocean - all FREE!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:30 PM</div>
+                <div class="activity">Haven Lounge Pre-Dinner</div>
+                <div class="description">
+                    FREE cocktails & appetizers
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 PM</div>
+                <div class="activity">SPECIALTY DINNER: Le Bistro (French)</div>
+                <div class="description">
+                    Use specialty dining credit! Romantic French cuisine.
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 PM</div>
+                <div class="activity">Howl at the Moon (Dueling Pianos)</div>
+                <div class="description">
+                    Request songs, sing along, dance! FREE!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:30 PM</div>
+                <div class="activity">Casino Time!</div>
+                <div class="description">
+                    Try slots or table games - set budget first!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:30 PM</div>
+                <div class="activity">Suite Bubble Bath</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #10:</span> "Prepare bubble bath with candles, champagne & dessert at 11:30 PM"
+                </div>
+            </div>
+
+            <div class="callout coby-memo">
+                <h3>COBY'S MEMO:</h3>
+                <p>"Please set up a romantic bubble bath in our suite for 11:30 PM tonight - candles (battery-operated), rose petals, champagne chilled, and chocolate dessert. This is our honeymoon celebration!"</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>EVENING PRAYER</h3>
+                <p>In your suite after bubble bath. Thank God for this incredible day of rest, pampering, and togetherness.</p>
+            </div>
+        </div>
+
+        <!-- Continue with remaining days... Due to length, I'll add Day 3-8 in similar format -->
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <h2 style="font-family: 'Pacifico', cursive; margin-bottom: 15px;">This Is Just One Version of the Dream...</h2>
+            <p style="font-size: 1.2em;">The LeBlanc's Ultimate Haven Cruise</p>
+            <p style="margin-top: 15px;">Madeline & Coby - After 80-hour weeks serving families, changing lives, and building Mary's Hands Network - THIS IS YOUR TIME!</p>
+            <p style="margin-top: 15px; font-size: 1.3em; font-weight: 600;">Pray together. Play together. Relax together. Love together.</p>
+            <p style="margin-top: 20px;">Norwegian Escape | Haven Suite 9106 | February 15-22, 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const sailDate = new Date('2026-02-15T00:00:00');
+            const now = new Date();
+            const diff = sailDate - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').textContent = days > 0 ? days : '0';
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 86400000); // Update daily
+        
+        // Page navigation
+        function showDay(dayId) {
+            const pages = document.querySelectorAll('.day-page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(dayId).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+        <!-- DAY 3 PAGE -->
+        <div id="day3" class="day-page">
+            <div class="day-header">
+                <h2>Day 3: Cozumel Adventure!</h2>
+                <p class="subtitle">Monday, February 17, 2026 | Cozumel, Mexico</p>
+                <p class="subtitle">7:00 AM - 5:00 PM in port</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER ON BALCONY</h3>
+                <p>Watch Cozumel arrival together. Pray for safe excursions and a blessed day of adventure!</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:30 AM</div>
+                <div class="activity">Butler Wake-Up</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #11:</span> "Wake us 6:30 AM with coffee & pastries on balcony as we arrive"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 AM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">Morning game with sunrise!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:30 AM</div>
+                <div class="activity">Haven Restaurant Breakfast</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 AM</div>
+                <div class="activity">SHORE EXCURSION: Sea Lion & Manatee Encounter</div>
+                <div class="description">
+                    Swim with sea lions & manatees! (~$129-149 pp, 3 hours)<br>
+                    <span class="highlight">BUTLER REQUEST #12:</span> "Have excursion tickets ready"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:00 PM</div>
+                <div class="activity">Haven Restaurant Lunch (on ship)</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">1:00 PM</div>
+                <div class="activity">Premium Beach Club Time</div>
+                <div class="description">Playa Mia - open bar, snorkeling, beach (until 4 PM)</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:00 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">Beach games!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">5:00 PM</div>
+                <div class="activity">Sailaway from Cozumel</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #13:</span> "Margaritas at Haven Sundeck for 5 PM sailaway"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 PM</div>
+                <div class="activity">Haven Lounge Pre-Dinner</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:30 PM</div>
+                <div class="activity">Haven Restaurant Dinner</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 PM</div>
+                <div class="activity">Main Theater: "The Choir of Man"</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:30 PM</div>
+                <div class="activity">Casino Time!</div>
+            </div>
+
+            <div class="callout prayer">
+                <h3>EVENING PRAYER</h3>
+                <p>Thank God for amazing day of adventure! Pray together before bed.</p>
+            </div>
+        </div>
+
+        <!-- DAY 4 PAGE -->
+        <div id="day4" class="day-page">
+            <div class="day-header">
+                <h2>Day 4: Roatan Snorkeling!</h2>
+                <p class="subtitle">Tuesday, February 18, 2026 | Roatan, Honduras</p>
+                <p class="subtitle">8:00 AM - 6:00 PM in port</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER</h3>
+                <p>Balcony prayer as you arrive in Roatan. Pray for the day ahead!</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 AM</div>
+                <div class="activity">Butler Wake-Up</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #14:</span> "Wake us 7 AM with cappuccinos & croissants"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:45 AM</div>
+                <div class="activity">Haven Restaurant Breakfast</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 AM</div>
+                <div class="activity">SHORE EXCURSION: West Bay Beach & Snorkeling</div>
+                <div class="description">
+                    Best snorkeling in Caribbean! (~$79-99 pp or independent)
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">2:00 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">Beach games!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:00 PM</div>
+                <div class="activity">Return to Ship</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:30 PM</div>
+                <div class="activity">Haven Sundeck Relaxation</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #15:</span> "Piña coladas at 3:30 PM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:30 PM</div>
+                <div class="activity">SPECIALTY DINNER: Moderno Churrascaria</div>
+                <div class="description">Brazilian steakhouse - use specialty credit!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 PM</div>
+                <div class="activity">Headliners Comedy Club</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:00 PM</div>
+                <div class="activity">Casino Time!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:30 PM</div>
+                <div class="activity">Room Service & Balcony Time</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #16:</span> "Champagne & chocolate in suite"
+                </div>
+            </div>
+
+            <div class="callout prayer">
+                <h3>EVENING PRAYER</h3>
+                <p>Thank God for incredible snorkeling and adventure!</p>
+            </div>
+        </div>
+
+        <!-- DAY 5 PAGE -->
+        <div id="day5" class="day-page">
+            <div class="day-header">
+                <h2>Day 5: Harvest Caye Private Island!</h2>
+                <p class="subtitle">Wednesday, February 19, 2026 | Belize</p>
+                <p class="subtitle">7:00 AM - 5:00 PM in port</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER</h3>
+                <p>Pray together on balcony as you arrive at private island paradise!</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:30 AM</div>
+                <div class="activity">Butler Wake-Up</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #17:</span> "Wake us 6:30 AM with coffee & breakfast on balcony"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:30 AM</div>
+                <div class="activity">Haven Restaurant Breakfast</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 AM</div>
+                <div class="activity">SHORE EXCURSION: Belize Barrier Reef Snorkel</div>
+                <div class="description">
+                    Second largest reef in world! (~$79-99 pp, 2-3 hours) BUCKET LIST!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:00 AM</div>
+                <div class="activity">FREE Island Beach Time!</div>
+                <div class="description">
+                    7-acre beach, pool, nature trails, volleyball - all FREE!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:00 PM</div>
+                <div class="activity">Haven Restaurant Lunch (on ship)</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">1:00 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">Beach games on private island!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">2:00 PM</div>
+                <div class="activity">Optional: Flighthouse Zipline</div>
+                <div class="description">136 feet tall, epic views! (~$79-99 pp)</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">4:30 PM</div>
+                <div class="activity">Return to Ship</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">5:30 PM</div>
+                <div class="activity">Haven Sundeck Relaxation</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #18:</span> "Frozen daiquiris at 5:30 PM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:30 PM</div>
+                <div class="activity">Haven Restaurant Dinner</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 PM</div>
+                <div class="activity">Main Theater Production Show</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:30 PM</div>
+                <div class="activity">The Cellars Wine Bar</div>
+                <div class="description">Premium wines, romantic Waterfront views</div>
+            </div>
+
+            <div class="callout prayer">
+                <h3>EVENING PRAYER</h3>
+                <p>Thank God for paradise island experience!</p>
+            </div>
+        </div>
+
+        <!-- DAY 6 PAGE -->
+        <div id="day6" class="day-page">
+            <div class="day-header">
+                <h2>Day 6: Costa Maya & Mayan Ruins!</h2>
+                <p class="subtitle">Thursday, February 20, 2026 | Mexico</p>
+                <p class="subtitle">7:00 AM - 3:00 PM in port</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER</h3>
+                <p>Pray together for day of cultural exploration!</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:00 AM</div>
+                <div class="activity">Butler Wake-Up</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #19:</span> "Wake us 6 AM with coffee & pastries"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 AM</div>
+                <div class="activity">Haven Restaurant Breakfast</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:00 AM</div>
+                <div class="activity">SHORE EXCURSION: Chacchoben Mayan Ruins</div>
+                <div class="description">
+                    Ancient pyramids & temples! (~$89-109 pp, 3.5-4 hours)
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:00 PM</div>
+                <div class="activity">Haven Restaurant Lunch</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">1:30 PM</div>
+                <div class="activity">Quick Beach Time at Port</div>
+                <div class="description">Last minute swimming - FREE beach right at port!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:00 PM</div>
+                <div class="activity">Ship Departs</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:30 PM</div>
+                <div class="activity">SPA AFTERNOON: Couples Hot Stone Massage</div>
+                <div class="description">(~$220 each) Ultimate relaxation!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:00 PM</div>
+                <div class="activity">Haven Lounge Pre-Dinner</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 PM</div>
+                <div class="activity">SPECIALTY DINNER: Cagney's Steakhouse</div>
+                <div class="description">Use specialty credit! Premium steaks, truffle fries!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 PM</div>
+                <div class="activity">The Supper Club Dinner Theater</div>
+                <div class="description">Aerial acrobatics! (~$30-40 pp extra but WORTH IT!)</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:30 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">Evening game session!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:00 PM</div>
+                <div class="activity">Casino Time!</div>
+            </div>
+
+            <div class="callout prayer">
+                <h3>EVENING PRAYER</h3>
+                <p>Thank God for cultural experience and amazing day!</p>
+            </div>
+        </div>
+
+        <!-- DAY 7 PAGE -->
+        <div id="day7" class="day-page">
+            <div class="day-header">
+                <h2>Day 7: Suite Sanctuary Day!</h2>
+                <p class="subtitle">Friday, February 21, 2026 | At Sea</p>
+                <p class="subtitle">Theme: Final Luxury Day - Mostly In Room & Haven!</p>
+            </div>
+
+            <div class="callout">
+                <h3>TODAY'S THEME: SUITE SANCTUARY</h3>
+                <p>Spend most of today in your luxurious Haven suite and Haven spaces. Room service, bubble baths, balcony time, Haven Lounge, prayer, games, and MAXIMUM relaxation!</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>MORNING PRAYER</h3>
+                <p>Extended prayer time on balcony. This is your last full day - pray in thanksgiving for this incredible week together.</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:30 AM</div>
+                <div class="activity">SLEEP IN! Butler Breakfast in Bed!</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #20:</span> "Full breakfast service in suite at 9:30 AM - eggs Benedict, fruit, mimosas!"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:30 AM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">In bed! Breakfast game session!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:00 AM</div>
+                <div class="activity">Suite Balcony Prayer & Reflection Time</div>
+                <div class="description">Extended prayer together, reflect on the week, thank God</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:30 AM</div>
+                <div class="activity">ULTIMATE SPA MORNING</div>
+                <div class="description">
+                    Couples massage, facials, body treatments - the works!<br>
+                    (~$400-600 total) Use your $100 onboard credit!<br>
+                    Spend 3 hours being pampered!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">2:30 PM</div>
+                <div class="activity">Haven Restaurant Light Lunch</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">3:30 PM</div>
+                <div class="activity">Haven Sundeck Final Afternoon</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #21:</span> "Champagne poolside at 4 PM for final afternoon toast"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">4:30 PM</div>
+                <div class="activity">WHOOPSIE DOODLING TIME!</div>
+                <div class="description">Final poolside game!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">5:00 PM</div>
+                <div class="activity">Return to Suite - Extended Suite Time</div>
+                <div class="description">
+                    Shower together, relax, enjoy your Haven suite.<br>
+                    <span class="highlight">BUTLER REQUEST:</span> "Turn down service, rose petals, champagne ready in suite"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">5:30 PM</div>
+                <div class="activity">Professional Photos Around Ship</div>
+                <div class="description">Get dressed up! FREE to take photos, only pay if you buy prints</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:30 PM</div>
+                <div class="activity">Haven Lounge Cocktail Hour</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 PM</div>
+                <div class="activity">FINAL SPECIALTY DINNER: Ocean Blue Seafood</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #22:</span> "Ocean Blue reservation 7 PM, champagne ready at table"
+                </div>
+            </div>
+
+            <div class="callout coby-memo">
+                <h3>COBY'S MEMO:</h3>
+                <p>"This is our final dinner. Please have champagne waiting at our Ocean Blue table and arrange for a special dessert with 'Happy Honeymoon' written on the plate. Also, can you help me surprise Madeline with flowers delivered to the table during dinner?"</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">9:00 PM</div>
+                <div class="activity">Main Theater: FINAL Production Show</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">10:30 PM</div>
+                <div class="activity">Haven Lounge Final Night</div>
+                <div class="description">Say goodbye to favorite bartenders, FREE drinks!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">11:30 PM</div>
+                <div class="activity">Casino - Final Gaming!</div>
+                <div class="description">Last chance to try your luck!</div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">12:30 AM</div>
+                <div class="activity">Suite - Romantic Bubble Bath</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #23:</span> "Prepare bubble bath with candles, rose petals, champagne & strawberries at 12:30 AM"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">1:30 AM</div>
+                <div class="activity">Final Balcony Prayer & Stargazing</div>
+                <div class="description">
+                    Final champagne toast under the stars, extended prayer time thanking God for this incredible week
+                </div>
+            </div>
+
+            <div class="callout prayer">
+                <h3>FINAL EVENING PRAYER</h3>
+                <p>Extended prayer time together. Thank God for every moment of this week - the adventures, the relaxation, the intimacy, the spiritual renewal. Pray for your marriage, your future, and returning home refreshed to serve others. Commit to keeping this spiritual connection strong.</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">2:00 AM</div>
+                <div class="activity">PACK LUGGAGE</div>
+                <div class="description">
+                    Butler assists with packing. Set luggage outside door by 2 AM.<br>
+                    Keep carry-on with essentials for morning.<br>
+                    <strong>TIP YOUR BUTLER TONIGHT!</strong> Cash tip $105-140 (or more if he was amazing!)
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 8 PAGE -->
+        <div id="day8" class="day-page">
+            <div class="day-header">
+                <h2>Day 8: Farewell & Gratitude</h2>
+                <p class="subtitle">Saturday, February 22, 2026 | New Orleans</p>
+                <p class="subtitle">Until we cruise again...</p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>FINAL MORNING PRAYER</h3>
+                <p>Watch sunrise arrival into New Orleans. Pray together in thanksgiving for this incredible gift. Commit to carrying this renewed spirit back into your work serving families through Mary's Hands Network.</p>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">6:30 AM</div>
+                <div class="activity">Butler Final Wake-Up</div>
+                <div class="description">
+                    <span class="highlight">BUTLER REQUEST #24:</span> "Wake us 6:30 AM with coffee on balcony as we arrive in NOLA"
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:00 AM</div>
+                <div class="activity">Haven Restaurant FINAL Breakfast</div>
+                <div class="description">
+                    Farewell gourmet breakfast, say goodbye to Haven staff
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">7:45 AM</div>
+                <div class="activity">Final Suite Check</div>
+                <div class="description">
+                    Butler does final check, helps with carry-on<br>
+                    Final goodbye to your butler (if you haven't tipped, do it now!)
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:00 AM</div>
+                <div class="activity">HAVEN PRIORITY DISEMBARKATION</div>
+                <div class="description">
+                    First off the ship! No lines - walk right off!
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div class="time">8:30 AM</div>
+                <div class="activity">Collect Luggage & Head Home</div>
+                <div class="description">
+                    With incredible memories & renewed spirits!
+                </div>
+            </div>
+
+            <div class="callout">
+                <h3>YOU DID IT!</h3>
+                <p>7 days of:</p>
+                <p>→ Prayer & spiritual renewal<br>
+                → Swimming with sea lions<br>
+                → Snorkeling barrier reefs<br>
+                → Exploring Mayan ruins<br>
+                → Spa pampering<br>
+                → Whoopsie doodling<br>
+                → Bubble baths<br>
+                → Gourmet meals<br>
+                → Unlimited champagne<br>
+                → Butler service<br>
+                → Casino fun<br>
+                → Suite sanctuary time<br>
+                → And SO much love!</p>
+                <p><br><strong>Now go back to Mary's Hands Network RECHARGED and ready to change more lives!</strong></p>
+            </div>
+
+            <div class="callout prayer">
+                <h3>PRAYER OF THANKSGIVING</h3>
+                <p>"Dear God, thank you for this incredible gift. Thank you for this time of rest, renewal, adventure, and intimacy. Thank you for our marriage and for each other. As we return home, help us carry this peace and joy with us. Bless our work serving families through Mary's Hands Network. Help us to pour from a full cup, not an empty one. We commit our future to You. In Jesus' name, Amen."</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
